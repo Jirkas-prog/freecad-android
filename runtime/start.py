@@ -6,6 +6,16 @@ import FreeCAD as App,FreeCADGui as Gui
 
 try:
     base=Path('/fusionflow')
+    language='cs' if (base/'language.txt').read_text(encoding='ascii').strip()=='cs' else 'en'
+    # Set the Qt and FusionFlow locale before importing any session-cached UI.
+    Gui.addLanguagePath(str(base/'translations'))
+    Gui.setLocale(language)
+    Gui.updateLocale()
+    def android_text(message, chosen=language):
+        czech={'Input':'Ovládání','Touch / pen':'Dotyk / pero','Mouse / trackpad':'Myš / touchpad',
+               'Add-on Manager (offline edition)':'Správce doplňků (offline verze)',
+               'FusionFlow is ready in the local Android runtime.\n':'FusionFlow je připraveno v místním prostředí Androidu.\n'}
+        return czech.get(message,message) if chosen=='cs' else message
     mods=Path(App.getUserAppDataDir())/'Mod'
     mods.mkdir(parents=True,exist_ok=True)
     for name in ('FusionFlow','freecad-fusion','OpenTheme'):
@@ -34,10 +44,10 @@ try:
         App.saveParameter()
     design=Gui.getMainWindow().findChild(QtWidgets.QToolButton,'DesignButton')
     if design and not getattr(design,'_android_input_menu',None):
-        menu=design.menu().addMenu('Input')
+        menu=design.menu().addMenu(android_text('Input'))
         group=QtGui.QActionGroup(menu);group.setExclusive(True)
         for label,mode in [('Touch / pen','Touch'),('Mouse / trackpad','Mouse')]:
-            action=menu.addAction(label);action.setCheckable(True);group.addAction(action)
+            action=menu.addAction(android_text(label));action.setCheckable(True);group.addAction(action)
             action.setChecked(prefs.GetString('AndroidInputMode','Touch')==mode)
             action.triggered.connect(lambda checked=False,m=mode:set_input_mode(m))
         design._android_input_menu=menu
@@ -45,7 +55,7 @@ try:
     # External add-on installation and executable FEM solvers are not packaged.
     # The normal modelling workbenches and bundled FusionFlow remain available.
     class OfflineAddonManager:
-        def GetResources(self):return {'MenuText':'Add-on Manager (offline edition)'}
+        def GetResources(self):return {'MenuText':android_text('Add-on Manager (offline edition)')}
         def IsActive(self):return False
         def Activated(self):pass
     Gui.addCommand('Std_AddonMgr',OfflineAddonManager())
@@ -56,7 +66,7 @@ try:
     for dock in Gui.getMainWindow().findChildren(QtWidgets.QDockWidget):
         if dock.objectName() in ('Python console','Report view'):dock.hide()
     Path('/fusionflow-ready.json').write_text('{"ready":true}',encoding='utf-8')
-    App.Console.PrintMessage('FusionFlow is ready in the local Android runtime.\n')
+    App.Console.PrintMessage(android_text('FusionFlow is ready in the local Android runtime.\n'))
 except Exception:
     Path('/fusionflow-ready.json').write_text(__import__('json').dumps({'ready':False,'error':traceback.format_exc()}),encoding='utf-8')
     traceback.print_exc()

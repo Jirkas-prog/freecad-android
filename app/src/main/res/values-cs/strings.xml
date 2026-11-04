@@ -1,0 +1,19 @@
+<resources>
+    <string name="language">Jazyk / Language</string>
+    <string name="language_saved">Jazyk uložen</string>
+    <string name="language_restart">Při příštím spuštění se použije jazyk %1$s. Aktuální relace CADu zůstává otevřená. Před zavřením práci uložte nebo exportujte.</string>
+    <string name="cancel">Zrušit</string>
+    <string name="stopped_title">FreeCAD se zastavil</string>
+    <string name="stopped_message">Grafický proces se zastavil. Znovu otevřete aplikaci a obnovte místně uloženou práci, pokud je dostupná. Důležitou práci pravidelně exportujte do souboru.</string>
+    <string name="webview_title">Je nutná aktualizace WebView</string>
+    <string name="webview_message">Tato verze FreeCADu vyžaduje novější Android System WebView s podporou seznamu povolených izolovaných zdrojů (cross-origin isolated allowlist). Nainstalovaný poskytovatel ji neumí spustit. Žádný dokument CADu nebyl změněn.</string>
+    <string name="export_failed">Export se nezdařil</string>
+    <string name="export_limit">Soubor překračuje limit exportu 512 MB.</string>
+    <string name="document_unavailable">Vybraný dokument nelze otevřít.</string>
+    <string name="file_saved">Soubor uložen</string>
+    <string name="export_recovery">Model je stále otevřený v CADu. %1$s</string>
+    <string name="close_title">Zavřít FreeCAD?</string>
+    <string name="close_message">Před zavřením exportujte důležitou práci. Aplikace také uchovává místní data pro obnovení relace.</string>
+    <string name="keep_working">Pokračovat v práci</string>
+    <string name="close">Zavřít</string>
+</resources>

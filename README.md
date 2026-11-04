@@ -5,7 +5,7 @@ interface included. It runs the actual FreeCAD application, Python interpreter,
 Open CASCADE geometry kernel and Qt interface on the device through WebAssembly.
 There is no remote desktop or modelling server.
 
-**[Download the APK](https://github.com/Jirkas-prog/freecad-android/releases/download/v0.1.0-alpha.1/FreeCAD-FusionFlow.apk)** ·
+**[Download the APK](https://github.com/Jirkas-prog/freecad-android/releases/download/v0.1.0-alpha.2/FreeCAD-FusionFlow.apk)** ·
 [Česky](docs/README.cs.md) · [Verification](docs/VERIFICATION.md) · [Licences](NOTICE.md)
 
 This is an independent community port. It is not an official release of FreeCAD,
@@ -25,7 +25,9 @@ CAD interface adapted for a tablet.
   these are sizing recommendations, not a tested hardware guarantee.
 - The verified environment is Android 15 x86_64 in an emulator, with Chromium
   WebView **158.0.8113.0**. Samsung Galaxy Tab S9 hardware has **not** been tested.
-  A stock WebView may not yet expose the required isolation API.
+  A stock WebView may not yet expose the required isolation API. Final signed-APK
+  rendering was verified with host OpenGL and emulator Vulkan disabled; SwiftShader
+  produced a blank WebView in both tested releases.
 
 Install the APK, allowing installation from the browser/file manager when Android
 asks. FusionFlow loads automatically. No separate FreeCAD installation, account,
@@ -38,12 +40,25 @@ its normal trusted distribution channel. Do not disable browser security or inst
 an arbitrary WebView APK. If the required feature is still unavailable, this
 edition cannot run on that provider yet.
 
+## English and Czech
+
+The Android host, startup screens and bundled FusionFlow interface support English
+and Czech. The first launch follows the device language (Czech for `cs`, otherwise
+English). Press Android **Back → Language / Jazyk**, choose a language, save or
+export your work, and close/reopen the app to apply it. The choice is remembered.
+Selecting a language keeps the current CAD session open and in its original language.
+
+The selected language also loads FreeCAD's existing Qt translations. Third-party
+workbenches and raw kernel diagnostics can still contain untranslated text.
+Document names, object labels, entered values, geometry, filenames and file bytes
+are not translated. Android's document picker follows the system's own language.
+
 ## Modelling and controls
 
 FusionFlow provides its top ribbon, grouped browser, bottom feature history,
 sketch tools, face extrusion, selectable multi-body cuts and construction tools.
 It is bundled from the separately maintained
-[FusionFlow add-on v0.20.0](https://github.com/Jirkas-prog/freecad-fusion/releases/tag/v0.20.0).
+[FusionFlow add-on v0.21.0](https://github.com/Jirkas-prog/freecad-fusion/releases/tag/v0.21.0).
 See that project's feature descriptions and modelling limitations.
 
 In **DESIGN → Input**, choose:
@@ -135,9 +150,12 @@ See [NOTICE.md](NOTICE.md) for the corresponding source locations and patches.
 | `runtime/versions.json` | Pinned engine/add-on versions and artifact hashes |
 | `runtime/start.py` | FusionFlow installation and tablet input menu |
 | `runtime/android-bootstrap.js` | Boot integration and chunked native exports |
+| `runtime/android-i18n.js` | Fixed English/Czech loader messages |
 | `tools/prepare_runtime.py` | Offline runtime assembly and adaptations |
+| `tools/localize_loader.py` | Checked presentation-only loader patches |
 | `tools/serve_test.py` | Local development server with isolation headers |
 | `tools/test_runtime.cjs`, `tests/` | CAD regression check through a debug WebView |
+| `tools/test_language.cjs`, `tools/test_android_language.cjs` | Browser and dedicated-emulator language checks |
 | `docs/` | Installation, test evidence and limitations |
 
 Please include the app version, WebView provider/version, Android version, device,

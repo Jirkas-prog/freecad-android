@@ -4,6 +4,8 @@ package org.freecad.fusionflow;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
+import android.content.Context;
+import android.content.res.Configuration;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Build;
@@ -28,6 +30,27 @@ public final class MainActivity extends Activity {
     private volatile boolean exportPending;
     private final ExportBridge exportBridge=new ExportBridge();
     private final static int OPEN = 1, SAVE = 2;
+    private String sessionLanguage;
+
+    @Override protected void attachBaseContext(Context base) {
+        String system=base.getResources().getConfiguration().getLocales().get(0).getLanguage();
+        String chosen=base.getSharedPreferences("interface",MODE_PRIVATE).getString("language",system);
+        sessionLanguage="cs".equals(chosen)?"cs":"en";
+        Configuration config=new Configuration(base.getResources().getConfiguration());
+        config.setLocale(new Locale(sessionLanguage));
+        super.attachBaseContext(base.createConfigurationContext(config));
+    }
+
+    private void chooseLanguage() {
+        String[] labels={"English","Čeština"}, codes={"en","cs"};
+        String next=getSharedPreferences("interface",MODE_PRIVATE).getString("language",sessionLanguage);
+        new AlertDialog.Builder(this).setTitle(R.string.language)
+            .setSingleChoiceItems(labels,"cs".equals(next)?1:0,(dialog,which)->{
+                getSharedPreferences("interface",MODE_PRIVATE).edit().putString("language",codes[which]).apply();
+                dialog.dismiss();
+                showMessage(getString(R.string.language_saved),getString(R.string.language_restart,labels[which]));
+            }).setNegativeButton(R.string.cancel,null).show();
+    }
 
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -62,7 +85,7 @@ public final class MainActivity extends Activity {
             @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail detail) {
                 v.destroy();
                 view=null;
-                showMessage("FreeCAD stopped", "The graphics process stopped. Reopen the app to recover locally saved work if available. Export important work to a document file regularly.");
+                showMessage(getString(R.string.stopped_title),getString(R.string.stopped_message));
                 return true;
             }
         });
@@ -100,7 +123,8 @@ public final class MainActivity extends Activity {
             WebViewCompat.getProfile(view).setCrossOriginIsolatedAllowlist(Collections.singleton(ORIGIN));
             view.loadUrl(ORIGIN+"/freecad-gui.html");
         } else {
-            showMessage("WebView update required", "This FreeCAD runtime needs a newer Android System WebView with cross-origin isolated allowlist support. The installed provider cannot run it. No CAD document has been changed.");
+            new AlertDialog.Builder(this).setTitle(R.string.webview_title).setMessage(R.string.webview_message)
+                .setPositiveButton(android.R.string.ok,null).setNeutralButton(R.string.language,(d,w)->chooseLanguage()).show();
         }
     }
 
@@ -115,11 +139,13 @@ public final class MainActivity extends Activity {
         return new WebResourceResponse(type,"UTF-8",status,reason,headers,input);
     }
     private void showMessage(String title,String body) {
-        runOnUiThread(()->new AlertDialog.Builder(this).setTitle(title).setMessage(body).setPositiveButton("OK",null).show());
+        runOnUiThread(()->new AlertDialog.Builder(this).setTitle(title).setMessage(body).setPositiveButton(android.R.string.ok,null).show());
     }
 
     /** Chunked transfer avoids putting an entire CAD file in a Binder message. */
     final class ExportBridge {
+        // Only the validated session language is exposed to the packaged page.
+        @JavascriptInterface public String interfaceLanguage() { return sessionLanguage; }
         @JavascriptInterface public synchronized boolean begin(String name) {
             if(exportPending || exportStream!=null) return false;
             try {
@@ -128,15 +154,15 @@ public final class MainActivity extends Activity {
                 exportName=new File(name.replace('\\','/')).getName();
                 if(exportName.isEmpty())exportName="Model.FCStd";
                 return true;
-            } catch(IOException e) { cancel();showMessage("Export failed",e.getMessage());return false; }
+            } catch(IOException e) { cancel();showMessage(getString(R.string.export_failed),e.getMessage());return false; }
         }
         @JavascriptInterface public synchronized boolean chunk(String data) {
             if(exportStream==null || data.length()>100000) return false;
             try {
                 byte[] bytes=Base64.decode(data,Base64.DEFAULT);
-                if(exportBytes+bytes.length>512L*1024*1024)throw new IOException("The file exceeds the 512 MB export limit.");
+                if(exportBytes+bytes.length>512L*1024*1024)throw new IOException(getString(R.string.export_limit));
                 exportStream.write(bytes);exportBytes+=bytes.length;return true;
-            } catch(Exception e) { cancel();showMessage("Export failed",e.getMessage());return false; }
+            } catch(Exception e) { cancel();showMessage(getString(R.string.export_failed),e.getMessage());return false; }
         }
         @JavascriptInterface public synchronized void cancel() {
             if(exportPending)return;
@@ -151,7 +177,7 @@ public final class MainActivity extends Activity {
                 runOnUiThread(()->startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT)
                     .addCategory(Intent.CATEGORY_OPENABLE).setType("application/octet-stream")
                     .putExtra(Intent.EXTRA_TITLE,exportName),SAVE));
-            } catch(IOException e) { cancel();showMessage("Export failed",e.getMessage()); }
+            } catch(IOException e) { cancel();showMessage(getString(R.string.export_failed),e.getMessage()); }
         }
     }
     @Override protected void onActivityResult(int request,int result,Intent data) {
@@ -164,19 +190,20 @@ public final class MainActivity extends Activity {
                 Uri destination=data.getData();File source=exportFile;
                 new Thread(()->{
                     try(InputStream in=new FileInputStream(source);OutputStream out=getContentResolver().openOutputStream(destination,"wt")) {
-                        if(out==null)throw new IOException("The selected document could not be opened.");
+                        if(out==null)throw new IOException(getString(R.string.document_unavailable));
                         byte[] block=new byte[65536];int n;while((n=in.read(block))!=-1)out.write(block,0,n);
-                        runOnUiThread(()->Toast.makeText(this,"File saved",Toast.LENGTH_SHORT).show());
-                    } catch(IOException e) { showMessage("Export failed","The model is still in the CAD session. "+e.getMessage()); }
+                        runOnUiThread(()->Toast.makeText(this,R.string.file_saved,Toast.LENGTH_SHORT).show());
+                    } catch(IOException e) { showMessage(getString(R.string.export_failed),getString(R.string.export_recovery,e.getMessage())); }
                     finally { source.delete();exportFile=null;exportPending=false; }
                 },"CAD-export").start();
             } else { if(exportFile!=null)exportFile.delete();exportFile=null;exportPending=false; }
         }
     }
     @Override public void onBackPressed() {
-        new AlertDialog.Builder(this).setTitle("Close FreeCAD?")
-            .setMessage("Export important work before closing. The app also keeps local session recovery.")
-            .setNegativeButton("Keep working",null).setPositiveButton("Close",(d,w)->finish()).show();
+        new AlertDialog.Builder(this).setTitle(R.string.close_title)
+            .setMessage(R.string.close_message)
+            .setNeutralButton(R.string.language,(d,w)->chooseLanguage())
+            .setNegativeButton(R.string.keep_working,null).setPositiveButton(R.string.close,(d,w)->finish()).show();
     }
     @Override protected void onDestroy() {
         exportBridge.cancel();

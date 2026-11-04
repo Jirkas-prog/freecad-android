@@ -1,0 +1,247 @@
+{
+  "version": "0.1.0-alpha.2",
+  "tested_dates": [
+    "2026-11-03",
+    "2026-11-04"
+  ],
+  "native_language": {
+    "passed": true,
+    "before": {
+      "language": "en",
+      "native_locale": "English",
+      "menus": [
+        "File",
+        "Edit",
+        "View",
+        "Tools",
+        "Macro",
+        "Sketch",
+        "Part Design",
+        "Windows",
+        "",
+        "Help"
+      ],
+      "sketch_tab": "SKETCH",
+      "documents": [
+        [
+          "TabletSmoke",
+          "TabletSmoke"
+        ]
+      ]
+    },
+    "after": {
+      "language": "cs",
+      "native_locale": "Czech",
+      "menus": [
+        "Soubor",
+        "Upravit",
+        "Zobrazit",
+        "NĂˇstroje",
+        "Makro",
+        "Skica",
+        "Tvorba dĂ­lu",
+        "Okna",
+        "",
+        "NĂˇpovÄ›da"
+      ],
+      "sketch_tab": "SKICA",
+      "documents": [
+        [
+          "TabletSmoke",
+          "TabletSmoke"
+        ]
+      ]
+    },
+    "model_bytes": 59643,
+    "checks": [
+      "native language chooser",
+      "open CAD session and file bytes unchanged",
+      "normal restart persists Czech",
+      "native/loader/CAD languages agree",
+      "saved FCStd bytes survive restart"
+    ]
+  },
+  "native_file_bridge": {
+    "passed": true,
+    "language": "cs",
+    "bytes": 59643,
+    "sha256": "8a859b8951eaea2f6ff2905e66d999e8a8b593e0e9e306aeada5dbdd72fc07fb",
+    "checks": [
+      "native ACTION_CREATE_DOCUMENT export",
+      "literal filename preserved",
+      "native ACTION_OPEN_DOCUMENT import",
+      "all file bytes unchanged"
+    ]
+  },
+  "geometry_english": {
+    "pass": true,
+    "version": [
+      "1",
+      "1",
+      "3"
+    ],
+    "volumes": {
+      "Body": 499.9999999999999,
+      "Body001": 1199.9999999999998,
+      "Body002": 499.9999999999999,
+      "Extrude003": 50.265482457436676
+    },
+    "file_bytes": 59643,
+    "checks": [
+      "selected multi-body Cut",
+      "excluded body unchanged",
+      "preview Cancel",
+      "face Join",
+      "offset plane",
+      "attached sketch extrusion",
+      "section edges",
+      "FCStd save/reopen",
+      "timeline visible"
+    ],
+    "environment": {
+      "userAgent": "Mozilla/5.0 (Linux; Android 15; sdk_gphone64_x86_64 Build/AE3A.240806.043; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/158.0.8113.0 Safari/537.36",
+      "crossOriginIsolated": true,
+      "JSPI": "function"
+    }
+  },
+  "geometry_czech": {
+    "pass": true,
+    "version": [
+      "1",
+      "1",
+      "3"
+    ],
+    "volumes": {
+      "Body": 499.9999999999999,
+      "Body001": 1199.9999999999998,
+      "Body002": 499.9999999999999,
+      "Extrude003": 50.265482457436676
+    },
+    "file_bytes": 59741,
+    "checks": [
+      "selected multi-body Cut",
+      "excluded body unchanged",
+      "preview Cancel",
+      "face Join",
+      "offset plane",
+      "attached sketch extrusion",
+      "section edges",
+      "FCStd save/reopen",
+      "timeline visible"
+    ],
+    "environment": {
+      "userAgent": "Mozilla/5.0 (Linux; Android 15; sdk_gphone64_x86_64 Build/AE3A.240806.043; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/158.0.8113.0 Safari/537.36",
+      "crossOriginIsolated": true,
+      "JSPI": "function"
+    }
+  },
+  "artifact": {
+    "version": "0.1.0-alpha.2",
+    "bytes": 151214756,
+    "sha256": "e2a6c898cfca880408dc1d30f2516068db9d1b3843223946b581be2d19e7b254",
+    "native_messages": 17,
+    "asset_count": 43,
+    "exact_addon_files": 389,
+    "existing_init_stubs": 2,
+    "czech_catalogs": 27,
+    "bundle_files": 419,
+    "debug_release_assets_identical": true,
+    "engine_wasm_data_unchanged": true
+  },
+  "signed_release": {
+    "passed": true,
+    "build": "signed release 0.1.0-alpha.2",
+    "language": {
+      "language": "cs",
+      "native_locale": "Czech",
+      "menus": [
+        "Soubor",
+        "Upravit",
+        "Zobrazit",
+        "Nástroje",
+        "Makro",
+        "Skica",
+        "Tvorba dílu",
+        "Okna",
+        "",
+        "Nápověda"
+      ],
+      "sketch_tab": "SKICA",
+      "documents": []
+    },
+    "documents": [
+      {
+        "name": "Cancel_1793776483771",
+        "label": "Cancel-1793776483771",
+        "objects": 50,
+        "volumes": {
+          "Body": 499.9999999999999,
+          "Body001": 1199.9999999999998,
+          "Body002": 499.9999999999999,
+          "Extrude003": 50.265482457436676
+        }
+      }
+    ],
+    "bridge": "cs",
+    "installed_apk_sha256": "e2a6c898cfca880408dc1d30f2516068db9d1b3843223946b581be2d19e7b254",
+    "checks": [
+      "signed APK installed with byte-identical package",
+      "Czech choice persisted through cold restart",
+      "native CAD File/Open imported the Android picker fixture",
+      "50 objects and four expected solid volumes preserved"
+    ],
+    "debugging_note": "Release app is not debuggable and requests WebView debugging off; the userdebug Android image overrides the WebView setting."
+  },
+  "signed_release_rendering": {
+    "passed": true,
+    "gpu": "host OpenGL; emulator Vulkan disabled",
+    "before": {
+      "language": "cs",
+      "native_locale": "Czech",
+      "menus": [
+        "Soubor",
+        "Upravit",
+        "Zobrazit",
+        "Nástroje",
+        "Makro",
+        "Skica",
+        "Tvorba dílu",
+        "Okna",
+        "",
+        "Nápověda"
+      ],
+      "sketch_tab": "SKICA",
+      "documents": [
+        [
+          "Cancel_1793776483771",
+          "Cancel_1793776483771"
+        ]
+      ]
+    },
+    "after": {
+      "language": "en",
+      "native_locale": "English",
+      "menus": [
+        "File",
+        "Edit",
+        "View",
+        "Tools",
+        "Macro",
+        "Sketch",
+        "Part Design",
+        "Windows",
+        "",
+        "Help"
+      ],
+      "sketch_tab": "SKETCH",
+      "documents": [
+        [
+          "Cancel_1793776483771",
+          "Cancel_1793776483771"
+        ]
+      ]
+    },
+    "visual_review": "Native screenshots reviewed: full EN/CZ ribbon, model tree, geometry and history visible",
+    "software_gpu_limitation": "SwiftShader blank WebView reproduced in public alpha.1 and candidate alpha.2; host OpenGL with Vulkan disabled renders both languages."
+  }
+}

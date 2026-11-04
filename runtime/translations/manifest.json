@@ -1,0 +1,228 @@
+{
+  "repository": "https://github.com/FreeCAD/FreeCAD",
+  "tag": "1.1.3",
+  "commit": "145529fe741292ff0b3977a01195bf0247425794",
+  "compiler": "Qt lrelease 6.8.3",
+  "catalogs": [
+    {
+      "upstream_path": "src/App/Resources/translations/App_cs.ts",
+      "source": "App_cs.ts",
+      "source_sha256": "27e885ab6e96dbd40d8f4bee27fe703846c8635c6d9ae24252a63a9677a9df1d",
+      "qm": "App_cs.qm",
+      "source_bytes": 2826,
+      "qm_sha256": "ff6c37e2f4b2c87f8f62eed2bf1f7dcffbf3d663be554ffe7d53130a2435ff07"
+    },
+    {
+      "upstream_path": "src/Base/Resources/translations/Base_cs.ts",
+      "source": "Base_cs.ts",
+      "source_sha256": "2d0196b7bdd736050642534eb1d14bc9eff2a81ec629fa3bd638109d0046bfc9",
+      "qm": "Base_cs.qm",
+      "source_bytes": 2246,
+      "qm_sha256": "99278aa6a9c802f30f1374eb0c0be453909db99ce2a6c8a9611300821b1f3823"
+    },
+    {
+      "upstream_path": "src/Gui/Language/FreeCAD_cs.ts",
+      "source": "FreeCAD_cs.ts",
+      "source_sha256": "8c86f9f191bb944fd2db50883b03ed981dfb209ec9f69866ad041eb30c626980",
+      "qm": "FreeCAD_cs.qm",
+      "source_bytes": 597689,
+      "qm_sha256": "4c6515070421a8f4bb5c656dfa8fc1e88511a32be0e0b5310f5ed45fc3dee778"
+    },
+    {
+      "upstream_path": "src/Mod/Assembly/Gui/Resources/translations/Assembly_cs.ts",
+      "source": "Assembly_cs.ts",
+      "source_sha256": "475728bae33b09ef7f2fd7c1331d77db15ed3f2128edf39303363b4062bc120f",
+      "qm": "Assembly_cs.qm",
+      "source_bytes": 75758,
+      "qm_sha256": "8fd5316936df559848396bbda89c799d397f40262ad6f10fcdb8555b1e4fd687"
+    },
+    {
+      "upstream_path": "src/Mod/BIM/Resources/translations/Arch_cs.ts",
+      "source": "Arch_cs.ts",
+      "source_sha256": "ae63c0789b73968b13508dc6c400f6be2ccf3e8ab5f42ca2f0893519ea2d6c2f",
+      "qm": "Arch_cs.qm",
+      "source_bytes": 597596,
+      "qm_sha256": "5fdfbcab4798c14801717ac8ddbd5e8a6142cfe576096c2dd8df52d8bca6e61e"
+    },
+    {
+      "upstream_path": "src/Mod/CAM/Gui/Resources/translations/CAM_cs.ts",
+      "source": "CAM_cs.ts",
+      "source_sha256": "68d5f967fdcd37241ee275ae8ef38d2df366d2a09cfa33c395f802ae95f0f178",
+      "qm": "CAM_cs.qm",
+      "source_bytes": 445102,
+      "qm_sha256": "6a85effccb90309b626744c4de5df4b16ff1f8389e64eb6394364d4ffd06c041"
+    },
+    {
+      "upstream_path": "src/Mod/Draft/Resources/translations/Draft_cs.ts",
+      "source": "Draft_cs.ts",
+      "source_sha256": "44275b2abc55ad2a4a2f46f6a40e1dcd24b406968f693bf2fea853f24e74032e",
+      "qm": "Draft_cs.qm",
+      "source_bytes": 407783,
+      "qm_sha256": "d50cb59e711d7eb6f9e806ce7c59199d12c7cb447be6d41a350c86ea7c8ddf5d"
+    },
+    {
+      "upstream_path": "src/Mod/Fem/Gui/Resources/translations/Fem_cs.ts",
+      "source": "Fem_cs.ts",
+      "source_sha256": "c9420a811f2f39f6f6a8c87fc50d7de63416d28a8a07c30042c2cdca9c640163",
+      "qm": "Fem_cs.qm",
+      "source_bytes": 337527,
+      "qm_sha256": "d8d1f9beceeddd5744fc4fdeaeda0c5491c4c78acc3479138c9bb71140ec09f7"
+    },
+    {
+      "upstream_path": "src/Mod/Help/Resources/translations/Help_cs.ts",
+      "source": "Help_cs.ts",
+      "source_sha256": "a24b902716445ff8a5cef323b777d6f27227401a30896081a70a7489848f7835",
+      "qm": "Help_cs.qm",
+      "source_bytes": 10421,
+      "qm_sha256": "008560e541b1860166a2344346ee4a8bb549c6a3ef6635c3bb7d38185effaae6"
+    },
+    {
+      "upstream_path": "src/Mod/Inspection/Gui/Resources/translations/Inspection_cs.ts",
+      "source": "Inspection_cs.ts",
+      "source_sha256": "a32f89e32d100c27e21c30ff8db0db8f1bae8bf45b208d65637861285993e432",
+      "qm": "Inspection_cs.qm",
+      "source_bytes": 4666,
+      "qm_sha256": "f0964ff600c2b66b22ccc7c2a4859a0a531beeadb016ceaa62588fe3570bb3d9"
+    },
+    {
+      "upstream_path": "src/Mod/Material/Gui/Resources/translations/Material_cs.ts",
+      "source": "Material_cs.ts",
+      "source_sha256": "11a9c89d7ff64092c90e7653cd82e5d320c92df377659cdf3b36dc97ac2742b2",
+      "qm": "Material_cs.qm",
+      "source_bytes": 55508,
+      "qm_sha256": "d1bc9de4027748a7380ecddca835c5f8922fcdbc5bcb5cd26a6c29bcc51e5602"
+    },
+    {
+      "upstream_path": "src/Mod/Measure/Gui/Resources/translations/Measure_cs.ts",
+      "source": "Measure_cs.ts",
+      "source_sha256": "7c901e0c649e6704da99f33024c79e08e707dbd6073677ab29d8bd41e0f1ee4c",
+      "qm": "Measure_cs.qm",
+      "source_bytes": 12361,
+      "qm_sha256": "64575f879faadd48b7453e924231afd252b1b2e48c9135d24726797dcf2c059d"
+    },
+    {
+      "upstream_path": "src/Mod/Mesh/Gui/Resources/translations/Mesh_cs.ts",
+      "source": "Mesh_cs.ts",
+      "source_sha256": "9005ebfd171ba1515b04e91eeb83d73a8013af2b2b614f64ca8f650c02fd2d38",
+      "qm": "Mesh_cs.qm",
+      "source_bytes": 95767,
+      "qm_sha256": "63bf896bd082cc0c18c17bdfa8d558bd27ed015889aa5a203e9a6f494032b3dc"
+    },
+    {
+      "upstream_path": "src/Mod/MeshPart/Gui/Resources/translations/MeshPart_cs.ts",
+      "source": "MeshPart_cs.ts",
+      "source_sha256": "3c58233eda7b854baef66c7ed83048e05b928b876dc203b6af7e50bdbd14da8c",
+      "qm": "MeshPart_cs.qm",
+      "source_bytes": 23245,
+      "qm_sha256": "5ec236ecfabf08dd762417d881c25cd3511fb4d4c189cba75cabdd206319f32e"
+    },
+    {
+      "upstream_path": "src/Mod/OpenSCAD/Resources/translations/OpenSCAD_cs.ts",
+      "source": "OpenSCAD_cs.ts",
+      "source_sha256": "1720cf6db0f340c157536fe1d5cfdbd2ea9b04eea653f3edaa540516528e1d5a",
+      "qm": "OpenSCAD_cs.qm",
+      "source_bytes": 21348,
+      "qm_sha256": "0cbf402a7ed252e12ead6f807b1c3ab8c4ba7b1bd751bbedf7444e607f2c34a9"
+    },
+    {
+      "upstream_path": "src/Mod/Part/Gui/Resources/translations/Part_cs.ts",
+      "source": "Part_cs.ts",
+      "source_sha256": "4f695e206227aa9fb129478bb969567752fe32c65b4b26e1cd55bebfb0201cce",
+      "qm": "Part_cs.qm",
+      "source_bytes": 298091,
+      "qm_sha256": "86878f3955d174461810ac643eba2fa542b9bdb1ae857dd018c5087c1347deea"
+    },
+    {
+      "upstream_path": "src/Mod/PartDesign/Gui/Resources/translations/PartDesign_cs.ts",
+      "source": "PartDesign_cs.ts",
+      "source_sha256": "c10a421234c4181ee347a5beed75f74c120d5f121bdd8a194b319575338bcd70",
+      "qm": "PartDesign_cs.qm",
+      "source_bytes": 229633,
+      "qm_sha256": "efd91b282c04769c9baf0ec3598c004884f9add060f2b7337248f421e7300e48"
+    },
+    {
+      "upstream_path": "src/Mod/Points/Gui/Resources/translations/Points_cs.ts",
+      "source": "Points_cs.ts",
+      "source_sha256": "82c921a975c3353718f15f36c7457e2ca2816596156a5e229059b82956c95ad7",
+      "qm": "Points_cs.qm",
+      "source_bytes": 11479,
+      "qm_sha256": "1ab2e1efabfd3622e801e03a21a5e195c5f77b66fa320cca64d20b9032225f7b"
+    },
+    {
+      "upstream_path": "src/Mod/ReverseEngineering/Gui/Resources/translations/ReverseEngineering_cs.ts",
+      "source": "ReverseEngineering_cs.ts",
+      "source_sha256": "66d61e21ecff31c8e87e448c2824e1f2faaf77b57744fb8cf7efaaa176266901",
+      "qm": "ReverseEngineering_cs.qm",
+      "source_bytes": 26741,
+      "qm_sha256": "2de655e8d4ff67456df52df49ae2fd0c09bb7749fb8f8dffdc5c8f8fd42a8825"
+    },
+    {
+      "upstream_path": "src/Mod/Robot/Gui/Resources/translations/Robot_cs.ts",
+      "source": "Robot_cs.ts",
+      "source_sha256": "dcbb5cb74f627cc7c2837e4238be2789f7b3feee26d3a29e07aee07fd6e0729a",
+      "qm": "Robot_cs.qm",
+      "source_bytes": 33248,
+      "qm_sha256": "73fc98faf9a016d858eb4a6889b3bfa8666d668c3e20e758fdeafb44875d49d2"
+    },
+    {
+      "upstream_path": "src/Mod/Sketcher/Gui/Resources/translations/Sketcher_cs.ts",
+      "source": "Sketcher_cs.ts",
+      "source_sha256": "ae525562f96856e31e6e3c40ec73e13637126f9117d5f826143b05763ebf7693",
+      "qm": "Sketcher_cs.qm",
+      "source_bytes": 367482,
+      "qm_sha256": "b5cbab33e28a0b85ea9bf888e7ab5f6cf433a572e22a83bb0ac4ff1e77296fec"
+    },
+    {
+      "upstream_path": "src/Mod/Spreadsheet/Gui/Resources/translations/Spreadsheet_cs.ts",
+      "source": "Spreadsheet_cs.ts",
+      "source_sha256": "598ce09f97cc750ffe59a4bc7382b46f32bef387cc3d541ab470b24808d89719",
+      "qm": "Spreadsheet_cs.qm",
+      "source_bytes": 48278,
+      "qm_sha256": "80e4a04ac7e94508b07e3c6a78770cdcb791586eec439abf13d830b9a2d2cfe0"
+    },
+    {
+      "upstream_path": "src/Mod/Start/Gui/Resources/translations/StartPage_cs.ts",
+      "source": "StartPage_cs.ts",
+      "source_sha256": "d8b0a730e913bd2f1ce7ef2008393958bfb5c9450e88702c97a5ca8026a51cbf",
+      "qm": "StartPage_cs.qm",
+      "source_bytes": 10449,
+      "qm_sha256": "0576e62117d2938ad239d72f1cccf1f28e6b8eb3e3e600e9217b0d451f8e70a1"
+    },
+    {
+      "upstream_path": "src/Mod/Surface/Gui/Resources/translations/Surface_cs.ts",
+      "source": "Surface_cs.ts",
+      "source_sha256": "e5a139da82227578598e608fb0232cee0d4239f015f0d2680aff4674aceebd33",
+      "qm": "Surface_cs.qm",
+      "source_bytes": 21325,
+      "qm_sha256": "ddaa18ade51b5a67170bff62203e586b02637890169bacb05b34ec9d83c74eb3"
+    },
+    {
+      "upstream_path": "src/Mod/TechDraw/Gui/Resources/translations/TechDraw_cs.ts",
+      "source": "TechDraw_cs.ts",
+      "source_sha256": "caaa7afc41858ef5af3e927edb38900dbd56d25d4ae1b014ce521e1ddb51b7c1",
+      "qm": "TechDraw_cs.qm",
+      "source_bytes": 446267,
+      "qm_sha256": "c88fdd14ea24c6e3d055fe30e5aa2cf2dbd279cba63a5d9e8a8a172e8eba559c"
+    },
+    {
+      "upstream_path": "src/Mod/Test/Gui/Resources/translations/Test_cs.ts",
+      "source": "Test_cs.ts",
+      "source_sha256": "0d6b63e485f438b9dd5dbbf6679f35011a7b9b5f0df59f537be1de0cba98a610",
+      "qm": "Test_cs.qm",
+      "source_bytes": 4689,
+      "qm_sha256": "cb56b99f237758e824c337a4a34981f07c267bb643ae7874761b468b416efd4e"
+    },
+    {
+      "upstream_path": "src/Mod/Tux/Resources/translations/Tux_cs.ts",
+      "source": "Tux_cs.ts",
+      "source_sha256": "6df989fd87f4c40e9781aed74bf6a8e2a929c991e0e81ee4f4d0c5a9c187c5ff",
+      "qm": "Tux_cs.qm",
+      "source_bytes": 4436,
+      "qm_sha256": "5639b23e2adbef1824c43313b163affc9aa2717a7b697387f125edeaf44cb94d"
+    }
+  ],
+  "license": {
+    "upstream_path": "LICENSE",
+    "sha256": "7ffe1954587c77dfba1cf8eb9b2ea743671fa6e63f9e7a2f258119d42e14eefe"
+  }
+}

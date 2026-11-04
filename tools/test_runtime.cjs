@@ -13,7 +13,11 @@ fs.mkdirSync(out,{recursive:true});
   const boot=await page.evaluate(()=>JSON.parse(new TextDecoder().decode(fcInstance.FS.readFile('/fusionflow-ready.json'))));
   assert(boot.ready,JSON.stringify(boot));
   const source=fs.readFileSync(path.join(root,'tests','model_smoke.py'),'utf8');
-  await page.evaluate(code=>{try{fcInstance.FS.unlink('/fusionflow-smoke.json')}catch{};__fcRunPyGuarded(code)},source);
+  await page.waitForFunction(code=>{
+    if(!window.__fcAppReady||window.__fcPyBusy)return false;
+    try{fcInstance.FS.unlink('/fusionflow-smoke.json')}catch{}
+    __fcRunPyGuarded(code);return true;
+  },source,{timeout:30000});
   await page.waitForFunction(()=>{try{return !!fcInstance.FS.stat('/fusionflow-smoke.json')}catch{return false}},{},{timeout:180000});
   const result=await page.evaluate(()=>JSON.parse(new TextDecoder().decode(fcInstance.FS.readFile('/fusionflow-smoke.json'))));
   result.environment=await page.evaluate(()=>({userAgent:navigator.userAgent,crossOriginIsolated,JSPI:typeof WebAssembly.Suspending}));

@@ -1,6 +1,7 @@
 """Build offline assets from pinned upstream sources and verified release artifacts."""
 from pathlib import Path
 import argparse,base64,hashlib,json,re,shutil,subprocess,sys,zipfile
+from localize_loader import localize
 
 ROOT=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
@@ -54,7 +55,7 @@ needle="const instance = window.fcInstance = await qtLoad(__cfg);"
 assert page.count(needle)==1
 page=page.replace(needle,"await window.fusionFlowPrepare(__cfg);\n     "+needle)
 page=page.replace("FreeCAD.data.gz?v=1","FreeCAD.data")
-page=page.replace('__FCWEB_BUILD__','FusionFlow-Android-0.1.0-alpha.1')
+page=page.replace('__FCWEB_BUILD__','FusionFlow-Android-0.1.0-alpha.2')
 page=page.replace('</head>','<script src="android-bootstrap.js"></script></head>',1)
 # This APK targets tablets. Keep the actual WASM, shared-memory and GPU probes.
 assert page.count("if (isMobile()) return wall('mobile');")==1
@@ -75,8 +76,9 @@ page=page.replace("window.fcwebWarnEvictable = function () {", "window.fcwebWarn
 start=page.index('window.fcwebEvent = function (name, kind, ms) {')
 end=page.index("window.fcwebEvent('boot_start');",start)
 page=page[:start]+'window.fcwebEvent = function () {};\n'+page[end:]
-(out/'freecad-gui.html').write_text(page,encoding='utf-8')
+(out/'freecad-gui.html').write_text(localize(page),encoding='utf-8')
 shutil.copy2(ROOT/'runtime/android-bootstrap.js',out/'android-bootstrap.js')
+shutil.copy2(ROOT/'runtime/android-i18n.js',out/'android-i18n.js')
 addon=versions['fusionflow']
 archive=verified(addon['url'],'FusionFlow-addon.zip',addon['sha256'])
 files={}
@@ -93,8 +95,15 @@ with zipfile.ZipFile(archive) as z:
             data=b'# Android bootstrap registers navigation after the CAD workbench is ready.\n'
         files['/fusionflow/'+target.as_posix()]=base64.b64encode(data).decode('ascii')
 files['/fusionflow/start.py']=base64.b64encode((ROOT/'runtime/start.py').read_bytes()).decode('ascii')
+translations=ROOT/'runtime/translations'
+for entry in json.loads((translations/'manifest.json').read_text(encoding='utf-8'))['catalogs']:
+    data=(translations/'cs'/entry['qm']).read_bytes()
+    if hashlib.sha256(data).hexdigest()!=entry['qm_sha256']:
+        raise ValueError('Translation checksum mismatch: '+entry['qm'])
+    files['/fusionflow/translations/'+entry['qm']]=base64.b64encode(data).decode('ascii')
 (out/'fusionflow-files.json').write_text(json.dumps(files,separators=(',',':')),encoding='utf-8')
 for name in ('LICENSE','NOTICE.md'):
     shutil.copy2(ROOT/name,out/('ANDROID-'+name))
+shutil.copy2(translations/'LICENSE.FreeCAD.txt',out/'FREECAD-TRANSLATIONS-LICENSE.txt')
 shutil.copy2(ROOT/'runtime/versions.json',out/'versions.json')
 print('Offline engine prepared:',out)

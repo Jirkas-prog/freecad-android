@@ -1,0 +1,19 @@
+<resources>
+    <string name="language">Language / Jazyk</string>
+    <string name="language_saved">Language saved</string>
+    <string name="language_restart">%1$s will be used next time you open the app. Your current CAD session stays open. Save or export your work before closing.</string>
+    <string name="cancel">Cancel</string>
+    <string name="stopped_title">FreeCAD stopped</string>
+    <string name="stopped_message">The graphics process stopped. Reopen the app to recover locally saved work if available. Export important work to a document file regularly.</string>
+    <string name="webview_title">WebView update required</string>
+    <string name="webview_message">This FreeCAD runtime needs a newer Android System WebView with cross-origin isolated allowlist support. The installed provider cannot run it. No CAD document has been changed.</string>
+    <string name="export_failed">Export failed</string>
+    <string name="export_limit">The file exceeds the 512 MB export limit.</string>
+    <string name="document_unavailable">The selected document could not be opened.</string>
+    <string name="file_saved">File saved</string>
+    <string name="export_recovery">The model is still in the CAD session. %1$s</string>
+    <string name="close_title">Close FreeCAD?</string>
+    <string name="close_message">Export important work before closing. The app also keeps local session recovery.</string>
+    <string name="keep_working">Keep working</string>
+    <string name="close">Close</string>
+</resources>

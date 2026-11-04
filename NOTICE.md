@@ -8,7 +8,8 @@ components. Their notices and licence texts remain in the packaged runtime.
 | --- | --- |
 | Android host and integration | This repository, GPL-3.0-only |
 | FreeCAD WebAssembly port, frontend, build patches | [Virtastic/freecad-web at 8b11c37](https://github.com/Virtastic/freecad-web/tree/8b11c37a9cb59db582f691e3ab90c7fce7350d1b), LGPL-2.1-or-later; GPL-3.0-only Qt loader |
-| FusionFlow 0.20.0 | [Source](https://github.com/Jirkas-prog/freecad-fusion/tree/v0.20.0), LGPL-2.1-or-later, with MIT navigation add-on and LGPL OpenTheme |
+| FusionFlow 0.21.0 | [Source](https://github.com/Jirkas-prog/freecad-fusion/tree/v0.21.0), LGPL-2.1-or-later, with MIT navigation add-on and LGPL OpenTheme |
+| FreeCAD Czech translation catalogs | [FreeCAD 1.1.3 source](https://github.com/FreeCAD/FreeCAD/tree/145529fe741292ff0b3977a01195bf0247425794); unmodified sources, compiled catalogs, hashes and upstream licence retained in `runtime/translations/` |
 | AndroidX WebKit 1.18.0-rc01 | [AndroidX](https://android.googlesource.com/platform/frameworks/support/), Apache-2.0 |
 | FreeCAD, Open CASCADE, Qt, CPython, Coin3D and other engine dependencies | Full component list and retained licences in [upstream NOTICE](https://github.com/Virtastic/freecad-web/blob/8b11c37a9cb59db582f691e3ab90c7fce7350d1b/NOTICE) and the APK's `assets/engine/NOTICE` / `LICENSES` |
 

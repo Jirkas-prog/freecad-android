@@ -11,8 +11,8 @@
     }
   },
   "fusionflow": {
-    "tag": "v0.20.0",
-    "url": "https://github.com/Jirkas-prog/freecad-fusion/releases/download/v0.20.0/FusionFlow-addon.zip",
-    "sha256": "678e68541cfe0a7c1cce422a6415fd325d3f207a3c568180e884ac96407d791f"
+    "tag": "v0.21.0",
+    "url": "https://github.com/Jirkas-prog/freecad-fusion/releases/download/v0.21.0/FusionFlow-addon.zip",
+    "sha256": "fe012863c5fe13d60b23c660e3e52340927a7b1553c711b1df6514eff4e6b0e2"
   }
 }
