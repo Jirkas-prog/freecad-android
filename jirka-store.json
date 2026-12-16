@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "apps": [
+    {
+      "id": "freecad-android",
+      "name": "FreeCAD FusionFlow",
+      "category": "android",
+      "version": "0.1.0",
+      "kind": "apk",
+      "description": "Experimentální modelování na tabletu s Androidem 10 a novějším. Vydání 0.1.0-alpha.2 má přibližně 150 MB.",
+      "packageName": "org.freecad.fusionflow",
+      "versionCode": 2,
+      "repository": "https://github.com/Jirkas-prog/freecad-android",
+      "url": "https://github.com/Jirkas-prog/freecad-android/releases/download/v0.1.0-alpha.2/FreeCAD-FusionFlow.apk",
+      "sha256": "e2a6c898cfca880408dc1d30f2516068db9d1b3843223946b581be2d19e7b254",
+      "iconUrl": "https://raw.githubusercontent.com/Jirkas-prog/freecad-android/main/store/freecad-android/icon.png",
+      "screenshotUrl": "https://raw.githubusercontent.com/Jirkas-prog/freecad-android/main/store/freecad-android/preview.jpg"
+    }
+  ]
+}
