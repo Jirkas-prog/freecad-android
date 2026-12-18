@@ -6,7 +6,7 @@ Open CASCADE geometry kernel and Qt interface on the device through WebAssembly.
 There is no remote desktop or modelling server.
 
 **[Download the APK](https://github.com/Jirkas-prog/freecad-android/releases/download/v0.1.0-alpha.2/FreeCAD-FusionFlow.apk)** ·
-[Česky](docs/README.cs.md) · [Verification](docs/VERIFICATION.md) · [Licences](NOTICE.md)
+[Verification](docs/VERIFICATION.md) · [Licences](NOTICE.md)
 
 This is an independent community port. It is not an official release of FreeCAD,
 Autodesk or Samsung. The APK is a WebView host for a WebAssembly build, **not a

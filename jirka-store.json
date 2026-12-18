@@ -4,10 +4,12 @@
     {
       "id": "freecad-android",
       "name": "FreeCAD FusionFlow",
+      "nameEn": "FreeCAD FusionFlow",
       "category": "android",
       "version": "0.1.0",
       "kind": "apk",
       "description": "Experimentální modelování na tabletu s Androidem 10 a novějším. Vydání 0.1.0-alpha.2 má přibližně 150 MB.",
+      "descriptionEn": "Try offline CAD modeling on a tablet running Android 10 or later. The 0.1.0-alpha.2 download is about 150 MB.",
       "packageName": "org.freecad.fusionflow",
       "versionCode": 2,
       "repository": "https://github.com/Jirkas-prog/freecad-android",
